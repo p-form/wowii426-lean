@@ -1,0 +1,122 @@
+version: "v0.4"
+
+project:
+  name: "WOWII Conjecture 426 is true (independent domination and the neighbourhood of the maximum-degree vertices)"
+  description: >-
+    Conjecture 426 of DeLaViña's Written on the Wall II says that every connected graph G on
+    n > 3 vertices satisfies i(G) ≤ n − γ(G[N(M)]), where i(G) is the independent domination
+    number, γ the domination number, M the set of vertices of maximum degree and N(M) the set of
+    vertices adjacent to a vertex of M. The package proves the stronger bound
+    i(G) + γ(G[N(M)]) ≤ n for every finite graph and every vertex set M: if J is a maximal
+    independent subset of M and I a maximal independent set containing J, then N(M) \ I
+    dominates G[N(M)]. Stars attain the bound.
+  authors:
+    - "Daniel Huang"
+  responsible_maintainers:
+    - "Daniel Huang"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Independent domination and the neighbourhood of the maximum-degree vertices: Graffiti.pc Conjecture 426"
+    authors:
+      - "Daniel Huang"
+    id: "https://github.com/p-form/wowii426-lean/blob/main/wowii426.pdf"
+    type: "other"
+    location: "Theorem 1 and Corollary 2"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Unpublished manuscript (2026) by the author of this package, giving the proof that the
+      Lean development follows.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    type: "web discussion"
+    location: "Conjecture 426 (announced Dec. 8, 2010)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture, which the catalogue lists as open.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies IsDominating, IsNDominatingSet, dominationNumber,
+      IsNIndepDominatingSet and indepDominationNumber verbatim from this file, and
+      setNeighborhood from FormalConjectures/WrittenOnTheWallII/GraphConjecture430a.lean.
+      Conjecture 426 is not yet in Formal Conjectures; the Challenge statement is the one
+      proposed for it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C69"
+
+status:
+  scope: >-
+    The selected theorem is WrittenOnTheWallII.GraphConjecture426.conjecture426, with the
+    definitions setNeighborhood and maxDegreeVertices and five FormalConjecturesForMathlib
+    definitions copied verbatim. The Solution also proves the general form WOWII426.main for
+    every vertex set M.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture426.conjecture426"
+      file: "WOWII426/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "WOWII426/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) chose the conjecture, found the proof, wrote the companion
+        manuscript, the computer check and the Lean development on Lean v4.35.0 and Mathlib
+        ccbef15e, and wrote this package, under the direction of Daniel Huang. Daniel Huang is the
+        human author and maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material, both for the mathematics and for the formalisation.
+
+fidelity:
+  divergences: >-
+    None. The statement uses the Formal Conjectures definitions of the domination and independent
+    domination numbers, DeLaViña's N(S) as the union of open neighbourhoods, and M as the set of
+    vertices of maximum degree. The bound i(G) ≤ n − γ is stated over the integers, so no
+    truncated subtraction occurs.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Agent checks only: strict build with no warnings in the Solution, axiom check of the selected
+    theorem, a verbatim comparison of the copied definitions, and an exhaustive check of the
+    inequality on all connected graphs with at most 9 vertices. No human review beyond Daniel
+    Huang is claimed.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture426"
+  statements:
+    - source: >-
+        If G is a connected graph on n > 3 vertices and M is the set of its vertices of maximum
+        degree, then i(G) ≤ n − γ(G[N(M)]).
+      lean: "WrittenOnTheWallII.GraphConjecture426.conjecture426"
+      module: "WOWII426.Solution"
+      status: "proved"

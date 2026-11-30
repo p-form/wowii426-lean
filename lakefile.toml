@@ -1,0 +1,17 @@
+name = "wowii426"
+version = "0.1.0"
+defaultTargets = ["WOWII426"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "WOWII426"
+srcDir = "."
+globs = ["WOWII426.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "ccbef15ebdb41c2addfac682131f83c75904c3c1"
