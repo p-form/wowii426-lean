@@ -35,4 +35,6 @@ neighbourhood of the maximum-degree vertices: Graffiti.pc Conjecture 426*, 2026.
 `verify426.c` checks the inequality on graphs in graph6 format, for example all connected graphs
 on 9 vertices from nauty's `geng`.
 
+Formal Conjectures: issue #8720 and PR #8721 in google-deepmind/formal-conjectures.
+
 Author: Daniel Huang.
