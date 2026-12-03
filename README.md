@@ -11,7 +11,9 @@ The proof gives `i(G) + γ(G[N(M)]) ≤ n` for every graph `G` and every vertex 
 maximal independent subset `J` of `M` and a maximal independent set `I ⊇ J`; then `N(M) \ I`
 dominates `G[N(M)]`.
 
-The package `WOWII426/` is laid out for the [Palomar](https://palomar-registry.org) registry:
+Palomar verified the Lean proof in [registry entry PALOMAR-2026-12-03-000004 (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000004&version=1).
+
+The `WOWII426/` package contains the files used for verification:
 
 - `WOWII426/Challenge.lean` states the conjecture, with `sorry`, in the form proposed for the
   [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) file
